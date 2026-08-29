@@ -1,0 +1,59 @@
+{
+  "requests": [
+    {
+      "request_id": "REQ-001",
+      "targeting_key": "tenant:acme-retail:user:198",
+      "tenant": "acme-retail",
+      "tenant_tier": "enterprise",
+      "environment": "prod",
+      "region": "us",
+      "workflow": "support_reply",
+      "risk_tier": "standard",
+      "incident_mode": false
+    },
+    {
+      "request_id": "REQ-002",
+      "targeting_key": "tenant:northwind-health:user:452",
+      "tenant": "northwind-health",
+      "tenant_tier": "enterprise",
+      "environment": "prod",
+      "region": "eu",
+      "workflow": "claims_summary",
+      "risk_tier": "high",
+      "incident_mode": false
+    },
+    {
+      "request_id": "REQ-003",
+      "targeting_key": "tenant:acme-retail:user:991",
+      "tenant": "acme-retail",
+      "tenant_tier": "enterprise",
+      "environment": "prod",
+      "region": "us",
+      "workflow": "support_reply",
+      "risk_tier": "standard",
+      "incident_mode": true
+    },
+    {
+      "request_id": "REQ-004",
+      "targeting_key": "tenant:internal-lab:user:007",
+      "tenant": "internal-lab",
+      "tenant_tier": "internal",
+      "environment": "staging",
+      "region": "us",
+      "workflow": "support_reply",
+      "risk_tier": "standard",
+      "incident_mode": false
+    },
+    {
+      "request_id": "REQ-005",
+      "targeting_key": "tenant:blocked-bank:user:311",
+      "tenant": "blocked-bank",
+      "tenant_tier": "enterprise",
+      "environment": "prod",
+      "region": "us",
+      "workflow": "financial_advice_draft",
+      "risk_tier": "restricted",
+      "incident_mode": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "policy": {
+    "policyId": "ai-runtime-control-policy",
+    "policyVersion": "1.0.0",
+    "requiredFlags": [
+      "ai.runtime.enabled",
+      "ai.model.route",
+      "ai.prompt.version",
+      "ai.tools.mode",
+      "ai.retrieval.corpus",
+      "ai.reasoning.mode"
+    ],
+    "allowedPromptPrefixes": [
+      "support-"
+    ],
+    "maxOutputTokensByRiskTier": {
+      "standard": 1200,
+      "high": 600,
+      "restricted": 400
+    },
+    "allowedToolModesByRiskTier": {
+      "standard": [
+        "read_only",
+        "write_gated",
+        "disabled"
+      ],
+      "high": [
+        "read_only",
+        "disabled"
+      ],
+      "restricted": [
+        "disabled"
+      ]
+    },
+    "incidentMode": {
+      "runtimeMustBeDisabled": true,
+      "requiredToolsMode": "disabled",
+      "requiredRetrievalCorpus": "frozen-support-knowledge-2026-08"
+    }
+  }
+}

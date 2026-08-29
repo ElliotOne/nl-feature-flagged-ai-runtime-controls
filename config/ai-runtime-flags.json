@@ -1,0 +1,198 @@
+{
+  "$schema": "../schemas/ai-runtime-flags.schema.json",
+  "metadata": {
+    "contractId": "ai-runtime-flags",
+    "contractVersion": "1.0.0",
+    "ownerTeam": "platform-ai",
+    "lastReviewedAtUtc": "2026-08-29T00:00:00Z"
+  },
+  "flags": {
+    "ai.runtime.enabled": {
+      "state": "ENABLED",
+      "valueType": "boolean",
+      "owner": "platform-ai",
+      "description": "Global kill switch for the generative runtime path.",
+      "defaultVariant": "on",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "rules": [
+        {
+          "name": "disable-during-incident-mode",
+          "when": {
+            "incident_mode": true
+          },
+          "variant": "off"
+        },
+        {
+          "name": "disable-for-blocked-tenant",
+          "when": {
+            "tenant": "blocked-bank"
+          },
+          "variant": "off"
+        }
+      ]
+    },
+    "ai.model.route": {
+      "state": "ENABLED",
+      "valueType": "object",
+      "owner": "platform-ai",
+      "description": "Selects the model route and generation limits.",
+      "defaultVariant": "baseline",
+      "variants": {
+        "baseline": {
+          "route": "baseline",
+          "provider": "openai-compatible",
+          "model": "support-baseline",
+          "temperature": 0.1,
+          "max_output_tokens": 800
+        },
+        "high-risk-strict": {
+          "route": "strict",
+          "provider": "openai-compatible",
+          "model": "support-strict",
+          "temperature": 0.0,
+          "max_output_tokens": 512
+        },
+        "staging-canary": {
+          "route": "canary",
+          "provider": "openai-compatible",
+          "model": "support-candidate",
+          "temperature": 0.1,
+          "max_output_tokens": 800
+        }
+      },
+      "rules": [
+        {
+          "name": "high-risk-requests-use-strict-route",
+          "when": {
+            "risk_tier": "high"
+          },
+          "variant": "high-risk-strict"
+        },
+        {
+          "name": "internal-staging-uses-canary",
+          "when": {
+            "tenant_tier": "internal",
+            "environment": "staging"
+          },
+          "variant": "staging-canary"
+        }
+      ]
+    },
+    "ai.prompt.version": {
+      "state": "ENABLED",
+      "valueType": "string",
+      "owner": "support-ai",
+      "description": "Selects the approved prompt package.",
+      "defaultVariant": "support-v3",
+      "variants": {
+        "support-v3": "support-v3",
+        "support-safety-v1": "support-safety-v1",
+        "support-experiment-v4": "support-experiment-v4"
+      },
+      "rules": [
+        {
+          "name": "high-risk-requests-use-safety-prompt",
+          "when": {
+            "risk_tier": "high"
+          },
+          "variant": "support-safety-v1"
+        },
+        {
+          "name": "internal-staging-uses-experimental-prompt",
+          "when": {
+            "tenant_tier": "internal",
+            "environment": "staging"
+          },
+          "variant": "support-experiment-v4"
+        }
+      ]
+    },
+    "ai.tools.mode": {
+      "state": "ENABLED",
+      "valueType": "string",
+      "owner": "platform-ai",
+      "description": "Controls the tool authority exposed to the AI workflow.",
+      "defaultVariant": "read-only",
+      "variants": {
+        "disabled": "disabled",
+        "read-only": "read_only",
+        "write-gated": "write_gated"
+      },
+      "rules": [
+        {
+          "name": "incident-mode-disables-tools",
+          "when": {
+            "incident_mode": true
+          },
+          "variant": "disabled"
+        },
+        {
+          "name": "high-risk-requests-use-read-only-tools",
+          "when": {
+            "risk_tier": "high"
+          },
+          "variant": "read-only"
+        },
+        {
+          "name": "enterprise-standard-requests-use-gated-writes",
+          "when": {
+            "risk_tier": "standard",
+            "tenant_tier": "enterprise"
+          },
+          "variant": "write-gated"
+        }
+      ]
+    },
+    "ai.retrieval.corpus": {
+      "state": "ENABLED",
+      "valueType": "string",
+      "owner": "knowledge-platform",
+      "description": "Selects the retrieval corpus version.",
+      "defaultVariant": "global-current",
+      "variants": {
+        "global-current": "support-global-2026-08",
+        "eu-current": "support-eu-2026-08",
+        "frozen-incident": "frozen-support-knowledge-2026-08"
+      },
+      "rules": [
+        {
+          "name": "incident-mode-uses-frozen-corpus",
+          "when": {
+            "incident_mode": true
+          },
+          "variant": "frozen-incident"
+        },
+        {
+          "name": "eu-region-uses-eu-corpus",
+          "when": {
+            "region": "eu"
+          },
+          "variant": "eu-current"
+        }
+      ]
+    },
+    "ai.reasoning.mode": {
+      "state": "ENABLED",
+      "valueType": "string",
+      "owner": "support-ai",
+      "description": "Controls the visible reasoning contract used by the workflow.",
+      "defaultVariant": "concise",
+      "variants": {
+        "concise": "concise",
+        "evidence-bound": "evidence_bound"
+      },
+      "rules": [
+        {
+          "name": "high-risk-requests-use-evidence-bound-mode",
+          "when": {
+            "risk_tier": "high"
+          },
+          "variant": "evidence-bound"
+        }
+      ]
+    }
+  }
+}

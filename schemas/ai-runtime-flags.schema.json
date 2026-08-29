@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ai-runtime-flags.schema.json",
+  "title": "AI Runtime Flags",
+  "type": "object",
+  "required": [
+    "metadata",
+    "flags"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "contractId",
+        "contractVersion",
+        "ownerTeam",
+        "lastReviewedAtUtc"
+      ],
+      "properties": {
+        "contractId": {
+          "type": "string"
+        },
+        "contractVersion": {
+          "type": "string"
+        },
+        "ownerTeam": {
+          "type": "string"
+        },
+        "lastReviewedAtUtc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "flags": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "state",
+          "valueType",
+          "owner",
+          "defaultVariant",
+          "variants"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "ENABLED",
+              "DISABLED"
+            ]
+          },
+          "valueType": {
+            "enum": [
+              "boolean",
+              "string",
+              "number",
+              "object",
+              "any"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "defaultVariant": {
+            "type": "string"
+          },
+          "variants": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "when",
+                "variant"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "object"
+                },
+                "variant": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
