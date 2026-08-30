@@ -170,9 +170,16 @@ The tests cover:
 
 ## License
 
-MIT
+See the [LICENSE](LICENSE) file for details.
 
 ## Contributing
 
-This project is an educational companion repository. Keep changes focused on
-runtime control boundaries, flag evaluation, policy enforcement, and auditability.
+Contributions are welcome for improvements within current project scope.
+
+Suggested areas:
+
+- add percentage rollout rules for model and prompt canaries
+- add OpenFeature or flagd provider integration beside the local JSON evaluator
+- extend telemetry with rollout cohort, flag reason, and policy version fields
+- add stricter schema validation for flag documents and runtime policy files
+- expand tests for incident-mode overrides, regional routing, and kill-switch behavior
